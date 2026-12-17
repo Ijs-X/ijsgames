@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IJS Games</title>
-<meta name="claude:search" content="Site com os jogos independentes do IJS, todos jogáveis no navegador: Órbita, Abyssal, Spellbound, Hardwired, LUMI e Iron Frontier, além do mod VS Levi para Friday Night Funkin' com player das músicas e do JoJo Battlegrounds no Roblox. Visual escuro em preto e cinza com destaques roxos, cards com capas e botão de jogar em tela cheia. Parecido com uma página de estúdio indie ou um catálogo estilo itch.io.">
+<meta name="claude:search" content="Site com os jogos independentes do IJS, todos jogáveis no navegador: Abyssal, Spellbound, LUMI e Iron Frontier, além do mod VS Levi para Friday Night Funkin' com player das músicas e do JoJo Battlegrounds no Roblox. Visual escuro em preto e cinza com destaques roxos, cards com capas e botão de jogar em tela cheia. Parecido com uma página de estúdio indie ou um catálogo estilo itch.io.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ nav .l a:hover{color:var(--ink);background:var(--bg3)}
 .hero h1 b{color:var(--p2);font-weight:700}
 .hero p{color:var(--mut);font-size:18px;max-width:34em;margin:18px 0 26px}
 .hero .bt{display:flex;flex-wrap:wrap;gap:10px}
-.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform:rotate(-4deg) scale(1.08)}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;transform:rotate(-4deg) scale(1.08)}
 .mos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .mos img:nth-child(2n){transform:translateY(18px)}
 .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
@@ -51,9 +51,9 @@ nav .l a:hover{color:var(--ink);background:var(--bg3)}
 <header class="hero" id="topo"><div class="w">
  <div>
   <h1>Jogos feitos por <b>IJS</b>, direto no navegador</h1>
-  <p>Seis jogos completos pra jogar aqui mesmo, sem instalar nada, mais um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
+  <p>Quatro jogos completos pra jogar aqui mesmo, sem instalar nada, mais um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
   <div class="bt"><a class="btn" href="#jogos">Ver os jogos</a><a class="btn g" href="#vs-levi">Ouvir a VS Levi</a></div>
-  <div class="stats"><div>6<span>jogáveis aqui</span></div><div>5<span>músicas originais</span></div><div>1<span>jogo no Roblox</span></div></div>
+  <div class="stats"><div>4<span>jogáveis aqui</span></div><div>5<span>músicas originais</span></div><div>1<span>jogo no Roblox</span></div></div>
  </div>
  <div class="mos" id="mos"></div>
 </div></header>
@@ -154,16 +154,14 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 const G=[
  {id:'abyssal',t:'Abyssal',g:['RPG','Pixel art'],src:'games/abyssal.html',d:'RPG de captura de criaturas marinhas. Explore 8 regiões do fundo do mar, monte seu time entre 79 espécies, enfrente os guardiões dos santuários e descubra o que vive no abismo.',c:'<b>Setas</b> andar · <b>Z</b> confirmar · <b>X</b> voltar/menu · <b>Shift</b> correr'},
- {id:'hardwired',t:'Hardwired',g:['Ação','Chefes'],src:'games/hardwired/index.html',d:'As Aventuras de Tecla & Clique: um run and gun com cara de desenho dos anos 30. Enfrente 10 chefes saídos de dentro do computador, da lixeira ao vírus final, e melhore suas armas na loja.',c:'<b>Setas/WASD</b> mover · <b>Enter</b> confirmar · <b>F11</b> tela cheia'},
  {id:'spellbound',t:'Spellbound',g:['Roguelike','Pixel art'],src:'games/spellbound/index.html',d:'Desça pela masmorra da Torre do Mestre como um aprendiz de mago. Junte runas de elementos, descubra combinações no grimório, colete essência e volte mais forte a cada tentativa.',c:'<b>W/S ou setas</b> escolher · <b>Enter/Espaço/clique</b> confirmar'},
  {id:'iron-frontier',t:'Iron Frontier',g:['Corrida','3D'],src:'games/iron-frontier.html',d:'Corrida a cavalo em 3D pelo velho oeste: uma reta de até 3.840 m, do deserto do Arizona até Nova York, passando por 8 áreas com clima e obstáculos próprios. Tem Stands com poderes, roleta, campanha, eliminação e bomba-relógio.',c:'<b>A/D</b> desviar · <b>W</b> correr · <b>Espaço</b> pular · <b>E</b> Stand · <b>Q</b> item'},
- {id:'lumi',t:'LUMI',g:['Puzzle','Atmosfera'],src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Guie a LUMI fase a fase e acenda as 30 lanternas, numa aventura calma e bonita.',c:'<b>Mouse</b> guiar a luz · clique nos botões do menu'},
- {id:'orbita',t:'Órbita',g:['Casual','Arcade'],src:'games/orbita.html',d:'Pule de planeta em planeta no tempo certo. Passar raspando no anel vale PERFEITO e combo, mas não demore: o anel fica vermelho e o planeta colapsa.',c:'<b>Toque/Espaço</b> pular de planeta'}
+ {id:'lumi',t:'LUMI',g:['Puzzle','Atmosfera'],src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Guie a LUMI fase a fase e acenda as 30 lanternas, numa aventura calma e bonita.',c:'<b>Mouse</b> guiar a luz · clique nos botões do menu'}
 ];
 const T=[['afinacao','Afinação','Semana 1, música 1'],['riff-rival','Riff Rival','Semana 1, música 2'],['distorcao','Distorção','Semana 1, música 3'],['bis','Bis','Bônus'],['microfonia','Microfonia','Bônus']];
 const $=i=>document.getElementById(i);
 {const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split('/').filter(Boolean)[0];const dl=$('dl');if(m&&dl)dl.href='https://github.com/'+m[1]+'/'+(r||m[1]+'.github.io')+'/releases/latest/download/VS_Levi.zip';}
-$('mos').innerHTML=['abyssal','hardwired','spellbound','iron-frontier','lumi','orbita'].map(n=>`<img src="img/${n}.jpg" alt="">`).join('');
+$('mos').innerHTML=['abyssal','spellbound','iron-frontier','lumi'].map(n=>`<img src="img/${n}.jpg" alt="">`).join('');
 let tag='Todos';
 const tags=['Todos',...new Set(G.flatMap(x=>x.g))];
 function drawF(){$('filt').innerHTML=tags.map(x=>`<button type="button" aria-pressed="${x===tag}">${x}</button>`).join('')}
