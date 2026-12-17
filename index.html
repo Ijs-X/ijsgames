@@ -18,6 +18,11 @@ a{color:var(--p2)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--p);background:var(--p);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .btn.g{background:transparent;color:var(--p2);border-color:var(--line)}
 .btn:hover{filter:brightness(1.12)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.tw-c{display:inline-block;width:.07em;height:.85em;background:var(--p2);margin-left:6px;vertical-align:-.04em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.fd{opacity:0;transition:opacity .9s ease}.fd.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.rv,.fd{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -193,6 +198,37 @@ $('trk').addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r)retu
 au.addEventListener('timeupdate',()=>{if(cur<0)return;$('t'+cur).textContent=fm(au.currentTime)+' / '+fm(au.duration);$('b'+cur).firstChild.style.width=(au.currentTime/(au.duration||1)*100)+'%'});
 au.addEventListener('ended',()=>{if(cur<T.length-1){cur++;au.src='audio/'+T[cur][0]+'.mp3';au.play().catch(()=>{})}upd()});
 au.addEventListener('play',upd);au.addEventListener('pause',upd);
+}
+</script>
+<script>
+// animações: título se escrevendo + elementos surgindo
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=document.querySelector('.hero h1');
+const after=[...document.querySelectorAll('.hero p,.hero .bt,.hero .stats')];
+const mos=[...document.querySelectorAll('#mos img')];
+if(!rm&&h){
+ const segs=[...h.childNodes].map(n=>({t:n.textContent,b:n.nodeType===1}));
+ h.style.minHeight=h.offsetHeight+'px';h.setAttribute('aria-label',h.textContent);h.textContent='';
+ const out=document.createElement('span');out.setAttribute('aria-hidden','true');const c=document.createElement('span');c.className='tw-c';h.append(out,c);
+ after.forEach(e=>e.classList.add('rv'));mos.forEach(e=>e.classList.add('fd'));
+ mos.forEach((e,i)=>setTimeout(()=>e.classList.add('in'),250+i*160));
+ let si=0,ci=0,cur=null;
+ const step=()=>{
+  if(si>=segs.length){after.forEach((e,i)=>setTimeout(()=>e.classList.add('in'),180*i));setTimeout(()=>c.remove(),2600);return}
+  const s=segs[si];if(ci===0){cur=s.b?document.createElement('b'):document.createTextNode('');out.append(cur)}
+  ci++;cur.textContent=s.t.slice(0,ci);const ch=s.t[ci-1];if(ci>=s.t.length){si++;ci=0}
+  setTimeout(step,ch===','?260:ch===' '?45:50+Math.random()*45)};
+ setTimeout(step,350);
+}
+if(!rm&&'IntersectionObserver' in window){
+ const els=[...document.querySelectorAll('section .sh,#grid .card,.lev .ban,.lev .inf,.tr,.rb .box,footer .w')];
+ els.forEach(e=>e.classList.add('rv'));
+ [...document.querySelectorAll('#grid .card')].forEach((e,i)=>e.style.transitionDelay=(i%3)*110+'ms');
+ document.querySelectorAll('.tr').forEach((e,i)=>e.style.transitionDelay=i*80+'ms');
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+ els.forEach(e=>io.observe(e));
+}
 }
 </script>
 </body>
